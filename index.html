@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YOU, a one-of-a-kind magazine</title>
+<title>11 Months Of Us</title>
 <meta name="claude:search" content="A romantic digital magazine for a partner. It starts folded, opens with a tap, and its pages turn like real paper. Inside are a cover, a letter, photos and a list of things to adore.">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,900;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Jost:wght@400;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -158,7 +158,7 @@ body{background:radial-gradient(circle at 50% 38%,#3d302a,var(--bg) 78%)}
 // bisa juga lewat link: ?to=Nama&from=Nama
 const q = new URLSearchParams(location.search);
 const bersih = t => t && t.replace(/[<>&"]/g, "").slice(0, 24);
-const NAMA = bersih(q.get("to")) || "Bf/Gf name";
+const NAMA = bersih(q.get("to")) || "Izekiel";
 const PENGIRIM = bersih(q.get("from")) || "the luckiest person alive";
 // Kalau di-hosting sendiri: isi nama file, mis. ["1.jpg","2.jpg", ...] (7 foto)
 const FOTO = [1,2,3,4,5,6,7].map(n => `photo${n}.jpg`);
@@ -166,14 +166,14 @@ const FOTO = [1,2,3,4,5,6,7].map(n => `photo${n}.jpg`);
 
 const ph = (i, cls="", st="") => `<div class="ph ${cls}" style="${st}" data-i="${i}">photo ${i+1}</div>`;
 const pages = [
- `<div class="c2"><h1>YOU</h1><div class="c2top"><span>The ${NAMA} issue</span><span>Priceless</span></div>${ph(0,"c2ph")}<div class="c2name">${NAMA}</div><div class="c2sub">my favorite person</div><div class="c2by">Published by @Ganggers</div></div>`,
+ `<div class="c2"><h1>YOU</h1><div class="c2top"><span>The ${NAMA} issue</span><span>Priceless</span></div>${ph(0,"c2ph")}<div class="c2name">${NAMA}</div><div class="c2sub">my favorite person</div><div class="c2by">Published by Caelan</div></div>`,
  `<h2>A note from the editor</h2>${ph(1,"","height:155px;margin-bottom:12px")}<p><i>Dear ${NAMA},</i></p><p class="drop">I tried writing about something else. I really did. But every sentence found its way back to you: your laugh, the way you lose track of time telling a story, how you make an ordinary day worth remembering. So I gave up. Here’s a whole magazine.</p><p style="margin-top:8px"><i>Love, ${PENGIRIM}</i></p>`,
  `${ph(2,"full")}<div class="shade"></div><div class="frame"></div><div class="lines" style="color:#fff;left:34px;bottom:34px;right:60px"><div class="q">Unposed, unbothered, unfairly pretty.</div></div>`,
  `<h2>Things I adore about ${NAMA}</h2><ul><li><b>Your smile</b>One little one and my bad day is over.</li><li><b>Your heart</b>You care, even when no one’s watching.</li><li><b>Your grit</b>You might complain, but you never quit.</li><li><b>Your rambling</b>It’s my favorite part of the day.</li><li><b>Just you</b>You don’t have to do a thing. You’re enough.</li></ul>`,
  `<h2>My favorite shots</h2><div class="pol" style="left:22px;top:90px;transform:rotate(-6deg)">${ph(3)}<span>too cute</span></div><div class="pol" style="right:20px;top:150px;transform:rotate(5deg)">${ph(4)}<span>unfair, honestly</span></div><p style="position:absolute;bottom:26px;left:26px;right:26px">We had a very strict selection process. Every photo of you made it.</p>`,
  `<div style="position:absolute;inset:0;padding:30px" class="red"><h2>The exclusive interview</h2><p><b>When did you fall this hard?</b><br>No idea. One day I looked up and I was already gone.</p><p style="margin-top:12px"><b>Any complaints?</b><br>I don’t get enough time with them.</p><p style="margin-top:12px"><b>Would you do it all again?</b><br>In a heartbeat. I’d just find them sooner.</p>${ph(5,"","height:150px;margin-top:14px")}</div>`,
  `${ph(6,"","height:250px;margin-bottom:16px")}<h2>${NAMA} & me, in the stars</h2><p>All signs: this week, this month and long after, you’ll be ridiculously loved. Lucky number: 2. That’s us.</p>`,
- `<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px" class="red"><div class="q" style="font-size:40px;line-height:1.1;font-style:italic">To be<br>continued.</div><p style="margin-top:16px">Let’s make the next issue together, ${NAMA}.</p><p>Made with love by ${PENGIRIM}</p><p class="by" style="margin-top:28px">Published by @Ganggers</p></div>`
+ `<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px" class="red"><div class="q" style="font-size:40px;line-height:1.1;font-style:italic">To be<br>continued.</div><p style="margin-top:16px">Let’s make the next issue together, ${NAMA}.</p><p>Made with love by ${PENGIRIM}</p><p class="by" style="margin-top:28px">Published by Caelan</p></div>`
 ];
 
 const $ = id => document.getElementById(id);
@@ -181,7 +181,7 @@ const W = Math.floor(Math.min(innerWidth - 28, (innerHeight - 110) * .72, 420));
 const H = Math.floor(W / .72), s = W / 360;
 const root = document.documentElement.style;
 root.setProperty("--w", W+"px"); root.setProperty("--h", H+"px"); root.setProperty("--s", s);
-document.querySelector(".back").innerHTML = `<div class="lipat"><small>A special issue for</small><em>${NAMA}</em><strong>YOU</strong><span>Tap to open</span><small>Published by @Ganggers</small></div>`;
+document.querySelector(".back").innerHTML = `<div class="lipat"><small>A special issue for</small><em>${NAMA}</em><strong>YOU</strong><span>Tap to open</span><small>Published by Caelan</small></div>`;
 const html = p => `<div class="in">${p}</div>`;
 
 $("topF").innerHTML = $("botF").innerHTML = `<div class="page">${html(pages[0])}</div>`;
@@ -267,7 +267,7 @@ $("rot").onclick = () => {
   const c = flip.getCurrentPageIndex(), buka = wide && c > 0 && c < pages.length-1;
   stack.style.left = stack.style.right = buka ? -W/2+"px" : "0px";
   stack.classList.toggle("spread", buka);
-  stack.querySelector(".kiri").textContent = buka ? "" : "YOU • @GANGGERS";
+  stack.querySelector(".kiri").textContent = buka ? "" : "YOU • Caelan";
   $("rot").setAttribute("aria-pressed", mode);
   rx = mode ? 12 : 0; ry = mode ? 38 : 0; putar();
   $("no").textContent = mode ? "Drag to rotate" : flip.getCurrentPageIndex() === 0 ? "Cover" : flip.getCurrentPageIndex() === pages.length-1 ? "The end" : "Page " + (flip.getCurrentPageIndex()+1);
